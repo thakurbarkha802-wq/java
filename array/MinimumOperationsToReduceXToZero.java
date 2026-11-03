@@ -1,0 +1,55 @@
+
+public class MinimumOperationsToReduceXToZero {
+
+    public static int minOperations(int[] nums, int x) {
+
+        int totalSum = 0;
+
+        for (int num : nums) {
+            totalSum += num;
+        }
+
+        int target = totalSum - x;
+
+        if (target < 0) {
+            return -1;
+        }
+
+        if (target == 0) {
+            return nums.length;
+        }
+
+        int left = 0;
+        int sum = 0;
+        int maxLength = -1;
+
+        for (int right = 0; right < nums.length; right++) {
+
+            sum += nums[right];
+
+            while (sum > target && left <= right) {
+                sum -= nums[left];
+                left++;
+            }
+
+            if (sum == target) {
+                int length = right - left + 1;
+                maxLength = Math.max(maxLength, length);
+            }
+        }
+
+        if (maxLength == -1) {
+            return -1;
+        }
+
+        return nums.length - maxLength;
+    }
+
+    public static void main(String[] args) {
+
+        int[] nums = {1, 1, 4, 2, 3};
+        int x = 5;
+
+        System.out.println(minOperations(nums, x));
+    }
+}
